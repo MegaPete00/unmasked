@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>How to Play Unmasked | House of Hoss</title>
+<meta name="google-adsense-account" content="ca-pub-4254022395756056">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="How to play Unmasked, the daily game where you name a wrestler from their career.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@800;900&display=swap">
+<style>
+/* Layout: one reading column under a black bar strung with ring ropes, same system as the games. */
+:root{
+  --canvas:#BDC1C6; --panel:#FFFFFF; --ink:#0E0F12; --muted:#40474F; --line:#A3A8AF; --well:#D0D3D7;
+  --bar:#2F353C; --bar-ink:#FFFFFF; --bar-muted:#AEB4BB;
+  --rope-r:#5B18EA; --rope-w:#FFFFFF; --rope-b:#0E0F12; --gold:#5B18EA; --gold-ink:#FFFFFF; --focus:#5B18EA;
+  --accent:#5B18EA; --on-accent:#FFFFFF; --toast-hi:#5B18EA;
+  --plate-a:#F4F5F7; --plate-b:#C3C7CD; --plate-c:#7D848D; --plate-edge:#3D444C; --plate-ink:#0E0F12; --plate-shine:rgba(255,255,255,.6);
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --f-label:"Barlow Condensed","Arial Narrow",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --canvas:#16181B; --panel:#212429; --ink:#EEEFF1; --muted:#9BA2AA; --line:#33383F; --well:#2A2E34;
+  --bar:#0B0C0E; --bar-ink:#FFFFFF; --bar-muted:#8D949C;
+  --rope-r:#8F5CFF; --rope-w:#E6E7EA; --rope-b:#5A616A; --gold:#8F5CFF; --gold-ink:#0E0F12; --focus:#A57DFF;
+  --accent:#8F5CFF; --on-accent:#0E0F12; --toast-hi:#8F5CFF; color-scheme:dark }
+ }
+:root[data-theme="dark"]{
+  --canvas:#16181B; --panel:#212429; --ink:#EEEFF1; --muted:#9BA2AA; --line:#33383F; --well:#2A2E34;
+  --bar:#0B0C0E; --bar-ink:#FFFFFF; --bar-muted:#8D949C;
+  --rope-r:#8F5CFF; --rope-w:#E6E7EA; --rope-b:#5A616A; --gold:#8F5CFF; --gold-ink:#0E0F12; --focus:#A57DFF;
+  --accent:#8F5CFF; --on-accent:#0E0F12; --toast-hi:#8F5CFF; color-scheme:dark }
+*,*::before,*::after{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
+.wrap{max-width:40rem;margin-inline:auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar{background:var(--bar);color:var(--bar-ink)}
+.bar .wrap{padding-block:18px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mark{margin:0;font-family:var(--f-display);font-weight:900;font-size:1.6rem;line-height:.9;text-transform:uppercase;letter-spacing:.01em}
+.mark a{color:inherit;text-decoration:none}
+.crumb{font-family:var(--f-label);font-weight:600;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bar-muted)}
+.crumb a{color:var(--bar-ink)}
+.ropes{display:grid;gap:4px;padding-bottom:8px;background:var(--bar)}
+.ropes i{display:block;height:4px} .ropes i:nth-child(1){background:var(--rope-r)} .ropes i:nth-child(2){background:var(--rope-w)} .ropes i:nth-child(3){background:var(--rope-b)}
+main{display:grid;gap:22px;padding-block:28px 56px}
+h1{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(2.4rem,10vw,3.6rem);line-height:.92;text-transform:uppercase;text-wrap:balance}
+h2{margin:8px 0 0;font-family:var(--f-label);font-weight:700;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+p,li{max-width:65ch} p{margin:0} ul,ol{margin:0;padding-left:1.2rem;display:grid;gap:6px}
+.lede{font-size:1.12rem;color:var(--muted)}
+.eyebrow{font-family:var(--f-label);font-weight:700;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.fine{font-size:.88rem;color:var(--muted)}
+.home .wrap{max-width:64rem}
+.games{display:grid;gap:16px;grid-template-columns:1fr;grid-auto-rows:1fr}
+/* 5 games (Dec 1): one column on phones and small tablets; from 48rem a 6-column grid, two cards across the top (span 3) and three below (span 2),
+   so no row ever has a lone card. Adding a sixth game: make every card span 2 (two rows of three). */
+@media (min-width:48rem){ .games{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto} .games .game{grid-column:span 2} .games .game:nth-child(-n+2){grid-column:span 3} }
+.game{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.game h3{margin:0;font-family:var(--f-display);font-weight:900;font-size:2rem;line-height:.95;text-transform:uppercase}
+.game .tag{align-self:flex-start;font-family:var(--f-label);font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--gold);color:var(--gold-ink)}
+.game.soon{background:transparent;border-style:dashed} .game.soon h3{color:var(--muted)}
+/* Game logos on a dark plate across the top of each card (--logo-bg is in hoss.css, so color schemes leave it dark) */
+.game h3.logo{display:flex;align-items:center;margin:-18px -18px 2px;padding:16px 18px;min-height:100px;background:var(--logo-bg);border-radius:11px 11px 0 0;border-bottom:3px solid var(--gold)}
+.game h3.logo img{display:block;width:auto;height:auto;max-width:100%;max-height:34px}   /* shrinks in proportion on narrow cards */
+.game h3.logo img.lg-tr{max-height:46px} .game h3.logo img.lg-bb{max-height:58px}
+.play{justify-self:start;align-self:flex-start;margin-top:auto;display:inline-block;padding:10px 18px;border-radius:10px;background:var(--gold);color:var(--gold-ink);text-decoration:none;font-family:var(--f-label);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.chips li{display:flex;align-items:center;gap:7px;font-size:.95rem}
+.sq{display:inline-block;width:14px;height:14px;border-radius:3px} .hit{background:#1B7F46} .near{background:#D9661C} .era{background:#B88412} .miss{background:#C8232F}
+footer{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px;font-size:.88rem;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+<style>
+/* House of Hoss shared styles (built into every page by site/hoss.py, after the page's own CSS so themes win).
+   Color schemes: :root[data-egg="<id>"] token overrides, used for saved schemes and Egg Card themes on every page. */
+:root[data-egg="deadlock"]{
+  --canvas:#F26A1B; --panel:#FFFFFF; --ink:#0B0B0B; --muted:#3B2416; --line:#0B0B0B; --well:#FFE1CC;
+  --bar:#0B0B0B; --bar-ink:#FFFFFF; --bar-muted:#F26A1B; --bar-line:#F26A1B;
+  --rope-r:#F26A1B; --rope-w:#FFFFFF; --rope-b:#F26A1B;
+  --plate-a:#2E2E2E; --plate-b:#0B0B0B; --plate-c:#000000; --plate-edge:#F26A1B; --plate-ink:#F26A1B;
+  --plate-shine:rgba(255,255,255,.16); --plate-pip:rgba(255,255,255,.22); --near-pip:#FFFFFF;
+  --focus:#0B0B0B; --shadow:rgba(0,0,0,.35); --accent:#0B0B0B; --on-accent:#FFFFFF; --toast-hi:#F26A1B; color-scheme:light;
+}
+:root[data-egg="taz"]{
+  --canvas:#F07A1A; --panel:#FF9B4A; --ink:#0B0B0B; --muted:#2E1A0A; --line:#0B0B0B; --well:#FFB676;
+  --bar:#0B0B0B; --bar-ink:#F07A1A; --bar-muted:#F07A1A; --bar-line:#F07A1A;
+  --rope-r:#F07A1A; --rope-w:#0B0B0B; --rope-b:#F07A1A;
+  --plate-a:#2E2E2E; --plate-b:#0B0B0B; --plate-c:#000000; --plate-edge:#F07A1A; --plate-ink:#F07A1A;
+  --plate-shine:rgba(255,140,40,.18); --plate-pip:rgba(255,140,40,.25); --near-pip:#F07A1A;
+  --focus:#0B0B0B; --shadow:rgba(0,0,0,.35); --accent:#0B0B0B; --on-accent:#F07A1A; --toast-hi:#F07A1A; color-scheme:light;
+}
+:root[data-egg="nacho"]{
+  --canvas:#5B8DEF; --panel:#FFFFFF; --ink:#0A1A3F; --muted:#14295C; --line:#0A1A3F; --well:#D6E4FF;
+  --bar:#C8102E; --bar-ink:#FFFFFF; --bar-muted:#FFD3DA; --bar-line:#FFFFFF;
+  --rope-r:#FFFFFF; --rope-w:#1D4FC4; --rope-b:#FFFFFF;
+  --plate-a:#EF3B47; --plate-b:#C8102E; --plate-c:#7E0A18; --plate-edge:#0A1A3F; --plate-ink:#FFFFFF;
+  --plate-shine:rgba(255,255,255,.3); --plate-pip:rgba(255,255,255,.35); --near-pip:#0A1A3F;
+  --focus:#0A1A3F; --shadow:rgba(10,26,63,.35); --accent:#C8102E; --on-accent:#FFFFFF; --toast-hi:#5B8DEF; color-scheme:light;
+}
+:root[data-egg="angle"]{
+  --canvas:#F3F5FA; --panel:#FFFFFF; --ink:#0B1F4D; --muted:#3D4A6B; --line:#C8102E; --well:#E2E7F3;
+  --bar:#0B1F4D; --bar-ink:#FFFFFF; --bar-muted:#AFC0E8; --bar-line:#C8102E;
+  --rope-r:#C8102E; --rope-w:#FFFFFF; --rope-b:#C8102E;
+  --plate-a:#2B4C9C; --plate-b:#0B1F4D; --plate-c:#06112B; --plate-edge:#C8102E; --plate-ink:#FFFFFF;
+  --plate-shine:rgba(255,255,255,.25); --plate-pip:rgba(255,255,255,.3); --near-pip:#FFFFFF;
+  --focus:#C8102E; --shadow:rgba(11,31,77,.25); --accent:#C8102E; --on-accent:#FFFFFF; --toast-hi:#FF6B7D; color-scheme:light;
+}
+:root[data-egg="newday"]{
+  --canvas:#8EC8F2; --panel:#FFFFFF; --ink:#1A1446; --muted:#2E2A63; --line:#1A1446; --well:#FFE0EE;
+  --bar:#E8418B; --bar-ink:#FFFFFF; --bar-muted:#FFD1E6; --bar-line:#FFFFFF;
+  --rope-r:#FFFFFF; --rope-w:#1D6FE0; --rope-b:#FFFFFF;
+  --plate-a:#FF9CCB; --plate-b:#E8418B; --plate-c:#A3175A; --plate-edge:#1A1446; --plate-ink:#FFFFFF;
+  --plate-shine:rgba(255,255,255,.35); --plate-pip:rgba(255,255,255,.4); --near-pip:#1A1446;
+  --focus:#1A1446; --shadow:rgba(26,20,70,.25); --accent:#E8418B; --on-accent:#FFFFFF; --toast-hi:#FF9CCB; color-scheme:light;
+}
+:root[data-egg="dibiase"]{
+  --canvas:#CFE3C4; --panel:#FFFDF2; --ink:#10231A; --muted:#2F4A37; --line:#9C7F1E; --well:#E9E3C4;
+  --bar:#14432A; --bar-ink:#F2D16B; --bar-muted:#C9A227; --bar-line:#C9A227;
+  --rope-r:#D4AF37; --rope-w:#14432A; --rope-b:#D4AF37;
+  --plate-a:#F7E08A; --plate-b:#D4AF37; --plate-c:#8A6B12; --plate-edge:#14432A; --plate-ink:#10231A;
+  --plate-shine:rgba(255,250,220,.55); --plate-pip:rgba(255,250,220,.45); --near-pip:#10231A; --era-pip:#FFFFFF;
+  --focus:#14432A; --shadow:rgba(16,35,26,.25); --accent:#14432A; --on-accent:#F2D16B; --toast-hi:#F2D16B; color-scheme:light;
+}
+:root[data-egg="lod"]{
+  --canvas:#141414; --panel:#222222; --ink:#F2F2F2; --muted:#B5B5B5; --line:#E31B23; --well:#333333;
+  --bar:#000000; --bar-ink:#E31B23; --bar-muted:#E31B23; --bar-line:#E31B23;
+  --rope-r:#E31B23; --rope-w:#000000; --rope-b:#E31B23;
+  --plate-a:#3A3A3A; --plate-b:#121212; --plate-c:#000000; --plate-edge:#E31B23; --plate-ink:#E31B23;
+  --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(227,27,35,.5); --near-pip:#FFFFFF;
+  --focus:#E31B23; --shadow:rgba(0,0,0,.6); --accent:#E31B23; --on-accent:#FFFFFF; --toast-hi:#E31B23; color-scheme:dark;
+}
+:root[data-egg="dx"]{                                                       /* DX Army (Nov 22): black and green */
+  --canvas:#0E0E0E; --panel:#1B1B1B; --ink:#F2F2F2; --muted:#A9B5A6; --line:#39FF14; --well:#2A2A2A;
+  --bar:#000000; --bar-ink:#39FF14; --bar-muted:#39FF14; --bar-line:#39FF14;
+  --rope-r:#39FF14; --rope-w:#000000; --rope-b:#39FF14;
+  --plate-a:#3A3A3A; --plate-b:#121212; --plate-c:#000000; --plate-edge:#39FF14; --plate-ink:#39FF14;
+  --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(57,255,20,.5); --near-pip:#FFFFFF;
+  --focus:#39FF14; --shadow:rgba(0,0,0,.6); --accent:#39FF14; --on-accent:#000000; --toast-hi:#39FF14; color-scheme:dark;
+}
+:root[data-egg="nwo"]{                                                      /* Too Sweet (Nov 22): nWo black and white */
+  --canvas:#0B0B0B; --panel:#191919; --ink:#FFFFFF; --muted:#A8A8A8; --line:#FFFFFF; --well:#2B2B2B;
+  --bar:#000000; --bar-ink:#FFFFFF; --bar-muted:#BDBDBD; --bar-line:#FFFFFF;
+  --rope-r:#FFFFFF; --rope-w:#000000; --rope-b:#FFFFFF;
+  --plate-a:#3A3A3A; --plate-b:#121212; --plate-c:#000000; --plate-edge:#FFFFFF; --plate-ink:#FFFFFF;
+  --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(255,255,255,.45); --near-pip:#FFFFFF;
+  --focus:#FFFFFF; --shadow:rgba(0,0,0,.6); --accent:#FFFFFF; --on-accent:#000000; --toast-hi:#FFFFFF; color-scheme:dark;
+}
+:root[data-egg="nation"]{                                                   /* We Are the Nation (Nov 22): Pan-African, mostly black */
+  --canvas:#0B0B0B; --panel:#181818; --ink:#F4F1E8; --muted:#B3AE9F; --line:#1FA34A; --well:#272727;
+  --bar:#000000; --bar-ink:#E8B923; --bar-muted:#1FA34A; --bar-line:#D7262E;
+  --rope-r:#D7262E; --rope-w:#000000; --rope-b:#1FA34A;
+  --plate-a:#3A3A3A; --plate-b:#121212; --plate-c:#000000; --plate-edge:#D7262E; --plate-ink:#E8B923;
+  --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(31,163,74,.55); --near-pip:#FFFFFF;
+  --focus:#1FA34A; --shadow:rgba(0,0,0,.6); --accent:#D7262E; --on-accent:#FFFFFF; --toast-hi:#E8B923; color-scheme:dark;
+}
+:root[data-egg="hart"]{                                                     /* The Hart Foundation (Nov 23): mostly black, pink highlights */
+  --canvas:#0B0B0B; --panel:#181818; --ink:#F7F2F5; --muted:#B9A9B2; --line:#FF3D9A; --well:#282828;
+  --bar:#000000; --bar-ink:#FF3D9A; --bar-muted:#FF8AC4; --bar-line:#FF3D9A;
+  --rope-r:#FF3D9A; --rope-w:#000000; --rope-b:#FF3D9A;
+  --plate-a:#3A3A3A; --plate-b:#121212; --plate-c:#000000; --plate-edge:#FF3D9A; --plate-ink:#FF3D9A;
+  --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(255,61,154,.55); --near-pip:#FFFFFF;
+  --focus:#FF3D9A; --shadow:rgba(0,0,0,.6); --accent:#FF3D9A; --on-accent:#000000; --toast-hi:#FF3D9A; color-scheme:dark;
+}
+:root[data-egg="nexus"]{                                                    /* Wear the Armband (Nov 23): Nexus black and yellow */
+  --canvas:#0B0B0B; --panel:#181818; --ink:#F5F3EA; --muted:#B8B29A; --line:#FFD000; --well:#282828;
+  --bar:#000000; --bar-ink:#FFD000; --bar-muted:#E6C64A; --bar-line:#FFD000;
+  --rope-r:#FFD000; --rope-w:#000000; --rope-b:#FFD000;
+  --plate-a:#3A3A3A; --plate-b:#121212; --plate-c:#000000; --plate-edge:#FFD000; --plate-ink:#FFD000;
+  --plate-shine:rgba(255,255,255,.12); --plate-pip:rgba(255,208,0,.55); --near-pip:#FFFFFF;
+  --focus:#FFD000; --shadow:rgba(0,0,0,.6); --accent:#FFD000; --on-accent:#000000; --toast-hi:#FFD000; color-scheme:dark;
+}
+:root[data-egg="spirit"]{                                                   /* Pep Rally (Nov 26): Spirit Squad, mostly green, white highlights */
+  --canvas:#14A84B; --panel:#0F8E3E; --ink:#FFFFFF; --muted:#D3F2DD; --line:#FFFFFF; --well:#0B7A35;
+  --bar:#0B5E2C; --bar-ink:#FFFFFF; --bar-muted:#BDEBCB; --bar-line:#FFFFFF;
+  --rope-r:#FFFFFF; --rope-w:#0B5E2C; --rope-b:#FFFFFF;
+  --plate-a:#3CC56B; --plate-b:#14A84B; --plate-c:#0B5E2C; --plate-edge:#FFFFFF; --plate-ink:#FFFFFF;
+  --plate-shine:rgba(255,255,255,.2); --plate-pip:rgba(255,255,255,.55); --near-pip:#FFFFFF;
+  --focus:#FFFFFF; --shadow:rgba(0,40,15,.45); --accent:#FFFFFF; --on-accent:#0B6E30; --toast-hi:#7CF0A2; color-scheme:dark;
+}
+:root[data-egg="newyear"]{
+  --canvas:#0B0B14; --panel:#17172A; --ink:#F4F1E6; --muted:#B9B4A0; --line:#4A4330; --well:#24243A;
+  --bar:#000000; --bar-ink:#F2D16B; --bar-muted:#C9C9D6; --bar-line:#D4AF37;
+  --rope-r:#D4AF37; --rope-w:#C0C0C8; --rope-b:#D4AF37;
+  --plate-a:#F7E08A; --plate-b:#D4AF37; --plate-c:#8A6B12; --plate-edge:#0B0B14; --plate-ink:#0B0B14;
+  --plate-shine:rgba(255,250,220,.55); --plate-pip:rgba(255,250,220,.45); --near-pip:#D9661C; --era-pip:#FFFFFF;
+  --focus:#F2D16B; --shadow:rgba(0,0,0,.6); --accent:#F2D16B; --on-accent:#0B0B14; --toast-hi:#8A6B12; color-scheme:dark;
+}
+:root[data-egg="valentine"]{
+  --canvas:#FFD6E0; --panel:#FFFFFF; --ink:#3D0A1E; --muted:#6E2A44; --line:#E37A9A; --well:#FFE8EF;
+  --bar:#A4133C; --bar-ink:#FFFFFF; --bar-muted:#FFB3C6; --bar-line:#FF8FAB;
+  --rope-r:#FF4D6D; --rope-w:#FFFFFF; --rope-b:#A4133C;
+  --plate-a:#FF8FAB; --plate-b:#D6336C; --plate-c:#800F2F; --plate-edge:#3D0A1E; --plate-ink:#FFFFFF;
+  --plate-shine:rgba(255,255,255,.35); --plate-pip:rgba(255,255,255,.4); --near-pip:#FFFFFF; --era-pip:#F2C230;
+  --focus:#A4133C; --shadow:rgba(61,10,30,.25); --accent:#C9184A; --on-accent:#FFFFFF; --toast-hi:#FF8FAB; color-scheme:light;
+}
+:root[data-egg="stpat"]{
+  --canvas:#CDEBD3; --panel:#FFFFFF; --ink:#0B2E17; --muted:#2D5A3A; --line:#169B62; --well:#E3F4E8;
+  --bar:#0B6E3D; --bar-ink:#FFFFFF; --bar-muted:#BFE8CD; --bar-line:#FF883E;
+  --rope-r:#169B62; --rope-w:#FFFFFF; --rope-b:#FF883E;
+  --plate-a:#F7E08A; --plate-b:#D4AF37; --plate-c:#8A6B12; --plate-edge:#0B6E3D; --plate-ink:#0B2E17;
+  --plate-shine:rgba(255,250,220,.55); --plate-pip:rgba(255,250,220,.45); --near-pip:#D9661C; --era-pip:#FFFFFF;
+  --focus:#0B6E3D; --shadow:rgba(11,46,23,.25); --accent:#0B6E3D; --on-accent:#FFFFFF; --toast-hi:#7FD69B; color-scheme:light;
+}
+:root[data-egg="july4"]{
+  --canvas:#0A1633; --panel:#14244D; --ink:#F3F5FA; --muted:#AFC0E8; --line:#33508F; --well:#1D3163;
+  --bar:#B22234; --bar-ink:#FFFFFF; --bar-muted:#FFC2C9; --bar-line:#FFFFFF;
+  --rope-r:#B22234; --rope-w:#FFFFFF; --rope-b:#3C5BC7;
+  --plate-a:#FFFFFF; --plate-b:#D7DCE8; --plate-c:#8E9AB8; --plate-edge:#B22234; --plate-ink:#0A1633;
+  --plate-shine:rgba(255,255,255,.6); --plate-pip:rgba(255,255,255,.5); --near-pip:#D9661C; --era-pip:#F2C230;
+  --focus:#FFFFFF; --shadow:rgba(0,0,0,.6); --accent:#E8414F; --on-accent:#FFFFFF; --toast-hi:#B22234; color-scheme:dark;
+}
+:root[data-egg="halloween"]{
+  --canvas:#1A1024; --panel:#261933; --ink:#F5EBDD; --muted:#C9B8A6; --line:#4D3366; --well:#33224A;
+  --bar:#0B0710; --bar-ink:#FF7518; --bar-muted:#B98CFF; --bar-line:#FF7518;
+  --rope-r:#FF7518; --rope-w:#0B0710; --rope-b:#7B3FBF;
+  --plate-a:#3A2A4D; --plate-b:#1E1429; --plate-c:#0B0710; --plate-edge:#FF7518; --plate-ink:#FF7518;
+  --plate-shine:rgba(255,117,24,.15); --plate-pip:rgba(255,117,24,.25); --near-pip:#FFFFFF; --era-pip:#F2C230;
+  --focus:#FF7518; --shadow:rgba(0,0,0,.6); --accent:#FF7518; --on-accent:#1A1024; --toast-hi:#C2410C; color-scheme:dark;
+}
+:root[data-egg="thanks"]{
+  --canvas:#E8C9A0; --panel:#FFF8EE; --ink:#2B1708; --muted:#5A3A1E; --line:#B07A4A; --well:#F3E2C8;
+  --bar:#5A2E0E; --bar-ink:#FFD08A; --bar-muted:#E0A458; --bar-line:#C8641C;
+  --rope-r:#C8641C; --rope-w:#FFF8EE; --rope-b:#8B2E16;
+  --plate-a:#F0B062; --plate-b:#C8641C; --plate-c:#7A3410; --plate-edge:#2B1708; --plate-ink:#2B1708;
+  --plate-shine:rgba(255,240,210,.45); --plate-pip:rgba(255,240,210,.45); --near-pip:#2B1708; --era-pip:#FFF1B8;
+  --focus:#8B2E16; --shadow:rgba(43,23,8,.25); --accent:#8B2E16; --on-accent:#FFFFFF; --toast-hi:#F0B062; color-scheme:light;
+}
+:root[data-egg="xmas"]{
+  --canvas:#E9F3EC; --panel:#FFFFFF; --ink:#0E2A19; --muted:#2E4A38; --line:#7DB892; --well:#F7E3E5;
+  --bar:#B3121F; --bar-ink:#FFFFFF; --bar-muted:#FFD6DA; --bar-line:#F2C230;
+  --rope-r:#C8102E; --rope-w:#FFFFFF; --rope-b:#1E7A3C;
+  --plate-a:#FFFFFF; --plate-b:#DDE3E6; --plate-c:#9AA5AB; --plate-edge:#B3121F; --plate-ink:#0E2A19;
+  --plate-shine:rgba(255,255,255,.7); --plate-pip:rgba(255,255,255,.55); --near-pip:#D9661C; --era-pip:#F2C230;
+  --focus:#1E7A3C; --shadow:rgba(14,42,25,.2); --accent:#1E7A3C; --on-accent:#FFFFFF; --toast-hi:#FF6B7A; color-scheme:light;
+}
+:root[data-egg="deadlock"] .field input{background:#FFFFFF}
+:root[data-egg="taz"] .field input{background:#FFB676}
+/* Pages that name their accent differently pick the theme's accent up too */
+/* Game colors (Nov 14). Each game page uses its logo color as the accent unless a color scheme is on (data-game is set by
+   the boot script in hoss.py). The same colors are the game schemes a first win unlocks (data-egg="titlerun" etc.). */
+:root[data-game="tr"]:not([data-egg]),:root[data-egg="titlerun"]{--accent:#E0A800;--on-accent:#0E0F12;--rope-r:#F1C232;--focus:#8A6A00;--toast-hi:#F1C232;--gold:#E0A800;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #E0A800 16%, transparent)}
+@media (prefers-color-scheme: dark){ :root[data-game="tr"]:not([data-egg]):not([data-theme="light"]),:root[data-egg="titlerun"]:not([data-theme="light"]){--accent:#F1C232;--on-accent:#0E0F12;--rope-r:#F1C232;--focus:#F1C232;--toast-hi:#8A6A00;--gold:#F1C232;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #F1C232 16%, transparent)} }
+:root[data-game="tr"][data-theme="dark"]:not([data-egg]),:root[data-egg="titlerun"][data-theme="dark"]{--accent:#F1C232;--on-accent:#0E0F12;--rope-r:#F1C232;--focus:#F1C232;--toast-hi:#8A6A00;--gold:#F1C232;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #F1C232 16%, transparent)}
+:root[data-game="rr"]:not([data-egg]),:root[data-egg="roydle"]{--accent:#D42A20;--on-accent:#FFFFFF;--rope-r:#E8372D;--focus:#B3241B;--toast-hi:#FF7A70;--gold:#D42A20;--gold-ink:#FFFFFF;--accent-soft:color-mix(in srgb, #D42A20 16%, transparent)}
+@media (prefers-color-scheme: dark){ :root[data-game="rr"]:not([data-egg]):not([data-theme="light"]),:root[data-egg="roydle"]:not([data-theme="light"]){--accent:#FF5A4F;--on-accent:#0E0F12;--rope-r:#FF5A4F;--focus:#FF7A70;--toast-hi:#B3241B;--gold:#FF5A4F;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #FF5A4F 16%, transparent)} }
+:root[data-game="rr"][data-theme="dark"]:not([data-egg]),:root[data-egg="roydle"][data-theme="dark"]{--accent:#FF5A4F;--on-accent:#0E0F12;--rope-r:#FF5A4F;--focus:#FF7A70;--toast-hi:#B3241B;--gold:#FF5A4F;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #FF5A4F 16%, transparent)}
+:root[data-game="bb"]:not([data-egg]),:root[data-egg="blindbooker"]{--accent:#0077C2;--on-accent:#FFFFFF;--rope-r:#0086D4;--focus:#0066A8;--toast-hi:#5CC0FF;--gold:#0077C2;--gold-ink:#FFFFFF;--accent-soft:color-mix(in srgb, #0077C2 16%, transparent)}
+@media (prefers-color-scheme: dark){ :root[data-game="bb"]:not([data-egg]):not([data-theme="light"]),:root[data-egg="blindbooker"]:not([data-theme="light"]){--accent:#38A9F5;--on-accent:#0E0F12;--rope-r:#38A9F5;--focus:#6CC0FF;--toast-hi:#0066A8;--gold:#38A9F5;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #38A9F5 16%, transparent)} }
+:root[data-game="bb"][data-theme="dark"]:not([data-egg]),:root[data-egg="blindbooker"][data-theme="dark"]{--accent:#38A9F5;--on-accent:#0E0F12;--rope-r:#38A9F5;--focus:#6CC0FF;--toast-hi:#0066A8;--gold:#38A9F5;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #38A9F5 16%, transparent)}
+:root[data-game="cah"]:not([data-egg]),:root[data-egg="createahoss"]{--accent:#7809A4;--on-accent:#FFFFFF;--rope-r:#9B30D0;--focus:#7809A4;--toast-hi:#C77DF0;--gold:#7809A4;--gold-ink:#FFFFFF;--accent-soft:color-mix(in srgb, #7809A4 16%, transparent)}
+@media (prefers-color-scheme: dark){ :root[data-game="cah"]:not([data-egg]):not([data-theme="light"]),:root[data-egg="createahoss"]:not([data-theme="light"]){--accent:#B45CE8;--on-accent:#0E0F12;--rope-r:#B45CE8;--focus:#C77DF0;--toast-hi:#7809A4;--gold:#B45CE8;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #B45CE8 16%, transparent)} }
+:root[data-game="cah"][data-theme="dark"]:not([data-egg]),:root[data-egg="createahoss"][data-theme="dark"]{--accent:#B45CE8;--on-accent:#0E0F12;--rope-r:#B45CE8;--focus:#C77DF0;--toast-hi:#7809A4;--gold:#B45CE8;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #B45CE8 16%, transparent)}
+:root[data-game="um"]:not([data-egg]),:root[data-egg="unmasked"]{--accent:#12800C;--on-accent:#FFFFFF;--rope-r:#16C40A;--focus:#12800C;--toast-hi:#3EDB32;--gold:#12800C;--gold-ink:#FFFFFF;--accent-soft:color-mix(in srgb, #12800C 16%, transparent)}
+@media (prefers-color-scheme: dark){ :root[data-game="um"]:not([data-egg]):not([data-theme="light"]),:root[data-egg="unmasked"]:not([data-theme="light"]){--accent:#3EDB32;--on-accent:#0E0F12;--rope-r:#16C40A;--focus:#6BE860;--toast-hi:#12800C;--gold:#3EDB32;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #3EDB32 16%, transparent)} }
+:root[data-game="um"][data-theme="dark"]:not([data-egg]),:root[data-egg="unmasked"][data-theme="dark"]{--accent:#3EDB32;--on-accent:#0E0F12;--rope-r:#16C40A;--focus:#6BE860;--toast-hi:#12800C;--gold:#3EDB32;--gold-ink:#0E0F12;--accent-soft:color-mix(in srgb, #3EDB32 16%, transparent)}
+:root[data-egg]{--gold:var(--accent);--gold-ink:var(--on-accent);--accent-soft:color-mix(in srgb, var(--accent) 22%, var(--panel))}
+
+/* Header buttons that open the sheet (pages that don't already style a .statbtn) */
+.hs-hbtn{background:none;border:0;border-radius:999px;padding:7px 13px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--bar-line, var(--bar-muted));
+  color:var(--bar-ink);font-family:var(--f-label);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.hs-hbtn:hover,.hs-hbtn:focus-visible{background:var(--bar-ink);color:var(--bar)}
+.hs-hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Toast */
+.hs-toast{position:fixed;left:50%;bottom:max(16px, env(safe-area-inset-bottom, 0px));z-index:80;display:grid;gap:3px;justify-items:center;text-align:center;
+  width:max-content;max-width:calc(100vw - 32px);min-width:min(20rem, calc(100vw - 32px));padding:12px 20px 11px;border-radius:12px;cursor:pointer;
+  background:var(--ink);color:var(--canvas);box-shadow:0 12px 32px var(--shadow, rgba(0,0,0,.3));font-family:var(--f-body);
+  transform:translate(-50%, 160%);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,.9,.3,1.15),opacity .3s,visibility .4s}
+.hs-toast.show{transform:translate(-50%, 0);opacity:1;visibility:visible}
+.hs-toast span{font-family:var(--f-label);font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--toast-hi, var(--accent, var(--gold)))}
+.hs-toast b{font-family:var(--f-display);font-weight:900;font-size:1.7rem;line-height:1;text-transform:uppercase}
+.hs-toast small{font-size:.8rem;opacity:.8}
+
+/* The sheet: a full-screen page over the site */
+html.hs-open{overflow:hidden}
+.hs-sheet{position:fixed;inset:0;z-index:70;overflow-y:auto;overscroll-behavior:contain;background:var(--canvas);color:var(--ink);font-family:var(--f-body);
+  -webkit-overflow-scrolling:touch;animation:hsIn .18s ease-out}
+@keyframes hsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hs-in{max-width:44rem;margin-inline:auto;padding:max(18px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));display:grid;gap:16px}
+.hs-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hs-h h2{margin:0;font-family:var(--f-display);font-weight:900;font-size:2.4rem;line-height:1;text-transform:uppercase}
+.hs-x{flex:none;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;cursor:pointer;background:var(--well);color:var(--ink);font-size:1.7rem;line-height:1}
+.hs-x:hover{background:var(--ink);color:var(--panel)}
+.hs-seg{display:flex;gap:6px;min-width:0}
+.hs-seg button{flex:1 1 auto;min-width:0;line-height:1.1;border:0;border-radius:8px;padding:9px 6px;cursor:pointer;background:var(--well);color:var(--muted);
+  font-family:var(--f-label);font-weight:700;font-size:clamp(.74rem, 3.3vw, .88rem);letter-spacing:.07em;text-transform:uppercase}
+.hs-seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.hs-body{display:grid;gap:22px}
+.hs-sec{display:grid;gap:12px;padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.hs-sec h3{margin:0;font-family:var(--f-label);font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hs-fine{margin:0;font-size:.84rem;line-height:1.4;color:var(--muted)}
+.hs-sec .hs-dh{display:flex;justify-content:space-between;gap:12px}
+/* Game logos (Nov 14). Pete's colors are fixed, so they always sit on a dark plate that color schemes don't touch. */
+:root{--logo-bg:#2F353C}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--logo-bg:#0B0C0E} }
+:root[data-theme="dark"]{--logo-bg:#0B0C0E}
+.hs-logo{display:block;width:auto;height:auto;max-width:100%;max-height:28px}     /* max-* on both: shrinks in proportion when space is tight */
+.hs-logo.lg-tr{max-height:36px} .hs-logo.lg-bb{max-height:44px}
+.hs-sec .hs-lhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-16px -16px 0;padding:14px 16px;min-height:72px;
+  background:var(--logo-bg);border-radius:11px 11px 0 0;border-bottom:3px solid var(--accent, var(--gold));color:#AEB4BB}
+.hs-lhead .hs-logo{min-width:0;flex:0 1 auto}
+.hs-lhead span{flex:none}
+/* Game headers: the logo replaces the name. A color scheme can turn the header any color, so then the logo gets a dark outline. */
+.mark .hs-logo{max-height:32px}
+.mark .hs-logo.lg-tr{max-height:40px} .mark .hs-logo.lg-bb{max-height:48px}
+.mark .hs-logo + span{margin-top:8px}
+:root[data-egg] .mark .hs-logo{filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
+.hs-roster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:10px}
+.hs-ach,.hs-skin{display:grid;gap:5px;align-content:start;justify-items:start;padding:12px;border-radius:12px;background:var(--canvas);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.hs-ach .no{font-family:var(--f-label);font-weight:700;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hs-ach .emb{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin:2px 0 3px;font-style:normal;font-family:var(--f-display);font-weight:900;font-size:1.3rem;line-height:1;
+  color:var(--plate-ink, #0E0F12);background:linear-gradient(135deg, var(--plate-a, #F4F5F7), var(--plate-b, #C3C7CD) 55%, var(--plate-c, #7D848D));
+  box-shadow:inset 0 0 0 2px var(--plate-edge, #3D444C), inset 0 0 0 4px var(--plate-a, #F4F5F7)}
+.hs-ach b,.hs-skin b{font-family:var(--f-display);font-weight:900;font-size:1.25rem;line-height:.95;text-transform:uppercase;overflow-wrap:anywhere}
+.hs-ach .d,.hs-skin .d{font-size:.84rem;line-height:1.3;color:var(--muted)}
+.hs-ach .st{margin-top:auto;padding-top:4px;font-family:var(--f-label);font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hit, #1B7F46)}
+.hs-ach.locked,.hs-skin.locked{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.hs-ach.locked .emb{background:var(--well);color:var(--muted);box-shadow:none}
+.hs-ach.locked b,.hs-ach.locked .st{color:var(--muted)}
+.hs-skin .sw{display:flex;margin:2px 0 3px}
+.hs-skin .sw i{display:block;width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink)}
+.hs-skin .sw i+i{margin-left:-8px}
+.hs-skin.locked .sw i{background:var(--well)}
+.hs-skin.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.hs-btn{margin-top:auto;width:100%;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);
+  font-family:var(--f-label);font-weight:700;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase}
+.hs-btn:disabled{opacity:.45;cursor:default}
+.hs-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hs-tbl th,.hs-tbl td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}
+.hs-tbl thead th{font-family:var(--f-label);font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hs-tbl tbody th{text-align:left;font-family:var(--f-label);font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.hs-tbl td{font-family:var(--f-display);font-weight:900;font-size:1.35rem}
+.hs-tbl tr:last-child th,.hs-tbl tr:last-child td{border-bottom:0}
+.hs-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.hs-nums b{display:block;font-family:var(--f-display);font-weight:900;font-size:1.9rem;line-height:1}
+.hs-nums span{font-family:var(--f-label);font-weight:700;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hs-dist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hs-dist li{display:grid;grid-template-columns:2.2rem 1fr;gap:8px;align-items:center;font-family:var(--f-label);font-weight:700}
+.hs-dist .bar{justify-self:start;min-width:1.6rem;padding:2px 7px;border-radius:4px;background:var(--well);text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){ .hs-sheet{animation:none} .hs-toast{transition:none} }
+
+/* After-game box: rate this game + Buy me an ice cold milk (Nov 19). Filled by hoss.js into each game's result card. */
+.hs-after{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.hs-after:empty{display:none}
+.hs-rate{display:grid;gap:6px;justify-items:start}
+.hs-rate-q{margin:0;font-family:var(--f-label, var(--f-body));font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;color:var(--muted)}
+.hs-stars{display:flex}
+.hs-stars button{appearance:none;-webkit-appearance:none;border:0;background:none;margin:0;padding:0;width:46px;height:46px;font-size:2.2rem;line-height:1;
+  color:var(--muted);opacity:.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hs-stars button.on{color:var(--accent, var(--gold));opacity:1}
+@media (hover:hover){.hs-stars:hover button{color:var(--accent, var(--gold));opacity:1}.hs-stars button:hover ~ button{color:var(--muted);opacity:.3}}
+.hs-stars button:focus-visible{outline:2px solid var(--focus);outline-offset:-4px;border-radius:8px}
+.hs-rate-more{display:grid;gap:8px;width:100%}
+.hs-rate-more[hidden]{display:none}
+.hs-rate-c{width:100%;box-sizing:border-box;font:400 1rem var(--f-body);color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+.hs-rate-send{justify-self:start;font:700 .9rem var(--f-label, var(--f-body));letter-spacing:.1em;text-transform:uppercase;padding:11px 16px;border-radius:8px;border:0;
+  background:var(--accent, var(--gold));color:var(--on-accent, #FFFFFF);cursor:pointer}
+.hs-rate-send:disabled{opacity:.6;cursor:default}
+.hs-rate-msg{margin:0;font-size:.9rem;color:var(--muted)}
+.hs-rate-msg:empty{display:none}
+.hs-rate-done{margin:0;font-size:.95rem;color:var(--muted)}
+.hs-rate-done span{color:var(--accent, var(--gold));letter-spacing:.04em}
+.hs-milk{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--well);color:var(--ink);text-decoration:none}
+.hs-milk img{width:87px;height:81px;flex:none;border-radius:8px;image-rendering:pixelated}
+.hs-milk span{display:grid;gap:3px;min-width:0}
+.hs-milk b{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:1.2rem;line-height:1.05}
+.hs-milk small{font-size:.86rem;color:var(--muted)}
+.hs-milk:hover b{text-decoration:underline}
+
+/* Color scheme changes fade instead of snapping (Nov 19, Pete: "very sudden and disorienting"). These tokens are registered as real
+   colors so the browser can tween them; every page and every scheme defines all of them (checked Nov 19), so registering can't
+   turn a missing token into a wrong color. Tokens that only some pages have (plate, guess colors) still switch instantly.
+   Adding a token here is only safe if every page and scheme defines it: a registered token that's missing becomes its
+   initial-value instead of falling back. Browsers without @property just switch instantly, like before. */
+@property --canvas{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --panel{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --ink{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --muted{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --line{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --well{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --bar{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --bar-ink{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --bar-muted{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --logo-bg{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --rope-r{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --rope-w{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --rope-b{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --focus{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --accent{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --on-accent{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --toast-hi{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --plate-a{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --plate-b{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --plate-c{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --plate-edge{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --plate-ink{syntax:'<color>';inherits:true;initial-value:transparent}
+@property --plate-shine{syntax:'<color>';inherits:true;initial-value:transparent}
+:root{transition:--canvas .7s ease-in-out,--panel .7s ease-in-out,--ink .7s ease-in-out,--muted .7s ease-in-out,--line .7s ease-in-out,--well .7s ease-in-out,--bar .7s ease-in-out,--bar-ink .7s ease-in-out,--bar-muted .7s ease-in-out,--logo-bg .7s ease-in-out,--rope-r .7s ease-in-out,--rope-w .7s ease-in-out,--rope-b .7s ease-in-out,--focus .7s ease-in-out,--accent .7s ease-in-out,--on-accent .7s ease-in-out,--toast-hi .7s ease-in-out,--plate-a .7s ease-in-out,--plate-b .7s ease-in-out,--plate-c .7s ease-in-out,--plate-edge .7s ease-in-out,--plate-ink .7s ease-in-out,--plate-shine .7s ease-in-out}
+</style>
+<script>try{var s=localStorage.getItem("hoh-skin");s=s!==null?JSON.parse(s):JSON.parse(localStorage.getItem("tr-skin")||'""');if(s)document.documentElement.dataset.egg=s}catch(e){}</script>
+<script>
+/* House of Hoss shared layer. Every game and page lives on houseofhoss.com, so they all share one browser save (localStorage).
+   This file holds every game's achievements, the site-wide Easter eggs and color schemes, the Awards / Stats sheet and the toasts.
+   site/hoss.py builds it into every page. Games call:
+     HOSS.earn(game, id)    an achievement ("tr" Title Run, "rr" Roydle Rumble, "bb" Blind Booker)
+     HOSS.foundEgg(id)      an Easter egg (shared by every game)
+     HOSS.look(theme)       an Egg Card's temporary theme ("" = back to the saved color scheme)
+     HOSS.open(view)        open the sheet: "stats", "ach", "eggs" or "unlocks"
+   Any element with data-hoss="stats|ach|eggs|unlocks" opens the sheet on that view. */
+(function(){
+const CFG = {"game": "", "launch": {"tr": "2026-11-19", "rr": "2026-11-19", "bb": "2026-11-19", "cah": "2026-11-19", "um": "2026-12-02"}, "tip": "https://buymeacoffee.com/houseofhoss", "fb": {"post": "https://docs.google.com/forms/d/e/1FAIpQLScxIRY-z0ewbWReV9wCH5vi8oXLf5incJ8YezwCiZaaAxRa0g/formResponse", "game": "entry.198049826", "stars": "entry.1176867423", "comment": "entry.1963543314"}};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+
+/* ---- Achievements, per game. The first entry of each game is its "first win", which also unlocks the default colors. */
+const GAMES = [
+  {id: "tr", name: "Title Run", url: "/titlerun/", logo: "/logo-titlerun.svg", ach: [
+    {id: "hoss",   g: "★",  title: "Certified Hoss",  desc: "Get your first Title Run right."},
+    {id: "squash", g: "1",  title: "Squash Match",    desc: "Win a Title Run with your first guess."},
+    {id: "count",  g: "5",  title: "Beat the Count",  desc: "Win a Title Run with your last guess."},
+    {id: "three",  g: "3",  title: "Three Count",     desc: "Win 3 dailies in a row."},
+    {id: "iron",   g: "7",  title: "Iron Man",        desc: "Win 7 dailies in a row."},
+    {id: "mark",   g: "M",  title: "Mark Out",        desc: "Win a Title Run in Mark mode."},
+    {id: "smart",  g: "S",  title: "Smart Mark",      desc: "Win a Title Run in Smart Mark mode."},
+    {id: "chaos",  g: "C",  title: "Agent of Chaos",  desc: "Win a Title Run in Chaos mode."},
+    {id: "vet",    g: "25", title: "Hall of Famer",   desc: "Win 25 Title Runs."}]},
+  {id: "rr", name: "Roydle Rumble", url: "/roydle/", logo: "/logo-roydle.svg", ach: [
+    {id: "first",  g: "★",  title: "Over the Top",        desc: "Win your first Roydle Rumble."},
+    {id: "one",    g: "1",  title: "Instant Elimination", desc: "Win with your first guess."},
+    {id: "eight",  g: "8",  title: "Final Two",           desc: "Win with your last guess."},
+    {id: "women",  g: "W",  title: "Women's Revolution",  desc: "Win a women's Roydle Rumble."},
+    {id: "both",   g: "2",  title: "Double Duty",         desc: "Win the men's and women's dailies on the same day."},
+    {id: "three",  g: "3",  title: "Three-Time Winner",   desc: "Win 3 dailies in a row."},
+    {id: "iron",   g: "7",  title: "Iron Man Run",        desc: "Win 7 dailies in a row."},
+    {id: "vet",    g: "25", title: "Rumble Regular",      desc: "Win 25 Roydle Rumbles."}]},
+  {id: "bb", name: "Blind Booker", url: "/blindbooker/", logo: "/logo-blindbooker.svg", ach: [
+    {id: "first",  g: "★",  title: "The Card Is Set",        desc: "Book your first full card."},
+    {id: "classic",  g: "3½", title: "Instant Classic",       desc: "Book a card rated ★★★½ or better."},
+    {id: "tape",     g: "4★", title: "Tape-Trading Material", desc: "Book a card rated ★★★★ or better."},
+    {id: "disaster", g: "1★", title: "Buyrate Disaster",      desc: "Book a card rated ★¼ or worse."},
+    {id: "jobber", g: "J",  title: "Fans Want Refunds",      desc: "Put a jobber in your main event."},
+    {id: "dream",  g: "VS", title: "Dream Match",            desc: "Book an all-time rivalry."},
+    {id: "six",    g: "6",  title: "Meltzer Broke the Scale", desc: "Book a six-star match."},
+    {id: "week",   g: "7",  title: "Booker of the Week",     desc: "Book 7 daily cards in a row."}]},
+  {id: "cah", name: "Create-A-Hoss", url: "/createahoss/", logo: "/logo-createahoss.svg", ach: [
+    {id: "first",   g: "★",  title: "It's Alive",                desc: "Finish your first Hoss."},
+    {id: "perfect", g: "✓",  title: "Perfect Hoss",              desc: "Build the best Hoss your five could make."},
+    {id: "great",   g: "90", title: "Great Hoss",                desc: "Build a Hoss with a 90 OVR or better."},
+    {id: "goat",    g: "99", title: "Greatest Hoss of All Time", desc: "Build a 99 OVR Hoss."},
+    {id: "noweak",  g: "+",  title: "No Weak Links",             desc: "Build a Hoss with no orange or red parts."},
+    {id: "awful",   g: "60", title: "Legit Awful",               desc: "Build a Hoss that's legit awful."},
+    {id: "three",   g: "3",  title: "Hoss Factory",              desc: "Build 3 daily Hosses in a row."},
+    {id: "iron",    g: "7",  title: "Iron Hoss",                 desc: "Build 7 daily Hosses in a row."},
+    {id: "vet",     g: "25", title: "Mad Scientist",             desc: "Build 25 Hosses."}]},
+  {id: "um", name: "Unmasked", url: "/unmasked/", logo: "/logo-unmasked.svg", ach: [     // Dec 1; names are Claude's picks, Pete may rename
+    {id: "first",  g: "★",  title: "Unmasked",          desc: "Name your first wrestler."},
+    {id: "one",    g: "1",  title: "Clean Break",       desc: "Get it on the first clue."},
+    {id: "five",   g: "5",  title: "Beat the Count",    desc: "Get it on your last guess."},
+    {id: "noskip", g: "✓",  title: "No Peeking",        desc: "Win without skipping a clue."},
+    {id: "three",  g: "3",  title: "Three Count",       desc: "Win 3 dailies in a row."},
+    {id: "iron",   g: "7",  title: "Iron Man",          desc: "Win 7 dailies in a row."},
+    {id: "vet",    g: "25", title: "Career Historian",  desc: "Win 25 Unmasked dailies."}]},
+];
+const GAME = Object.fromEntries(GAMES.map(g => [g.id, g]));
+
+/* ---- Easter eggs, shared by every game. The title is the only hint. */
+const EGGS = [
+  {id: "deadlock", title: "The Long Way"},
+  {id: "taz",      title: "Color Scheme Jones"},
+  {id: "brodie",   title: "You Know What That Means"},
+  {id: "austin",   title: "What?"},
+  {id: "steiner",  title: "Holla If You Hear Me!"},
+  {id: "nacho",    title: "I Wanna Win!"},
+  {id: "angle",    title: "Broken Freaking Neck"},
+  {id: "hendry",   title: "Say His Name"},
+  {id: "knight",   title: "Yeah!"},
+  {id: "kennedy",  title: "Kennedy... Kennedy"},
+  {id: "newday",   title: "Don't You Dare Be Sour"},
+  {id: "dibiase",  title: "Money Money Money"},
+  {id: "lod",      title: "What a Rush"},
+  {id: "lightsout",title: "Lights Out"},
+  {id: "suplex",   title: "Welcome to Suplex City"},
+  {id: "619",      title: "Booyaka Booyaka"},
+  {id: "giant",    title: "Eighth Wonder of the World"},
+  {id: "tiny",     title: "Luck of the Irish"},
+  {id: "pose",     title: "Five-Second Pose"},
+  {id: "fiend",    title: "Let Me In"},
+  {id: "pyro",     title: "Big Red Machine"},
+  {id: "apple",    title: "An Apple a Day"},
+  {id: "roaddogg", title: "Oh, You Didn't Know?"},
+  {id: "mist",     title: "Poison Mist"},                 // Tajiri or The Great Muta, either one
+  {id: "boogeyman", title: "Comin' to Get Ya"},
+  {id: "dx",       title: "DX Army",   set: 6},       // stables (site/eggs.js SETS): find every member, progress in hoh-sets
+  {id: "nwo",      title: "Too Sweet", set: 4},
+  {id: "nation",   title: "We Are the Nation", set: 6},
+  {id: "hart",     title: "The Hart Foundation", set: 5},
+  {id: "nexus",    title: "Wear the Armband", set: 7},
+  {id: "spirit",   title: "Pep Rally", set: 5},
+  {id: "toocool",  title: "Dance Break", set: 3},      // Too Cool: Scotty 2 Hotty, Rikishi, Grandmaster Sexay (Nov 27)
+];
+
+/* ---- Holidays (Nov 15). Solve any puzzle on the day (win a Title Run or a Roydle Rumble, book a full card, finish a Hoss;
+   daily or free play, by the player's own clock) and that holiday's award and color scheme unlock for good.
+   on(year) = [month, day]. Cosmetic only: nothing here touches a game. */
+const nthDay = (y, m, dow, n) => 1 + (dow - new Date(y, m - 1, 1).getDay() + 7) % 7 + (n - 1) * 7;     // dow: 0 = Sunday
+const HOLIDAYS = [
+  {id: "newyear",   day: "New Year's Day",     on: () => [1, 1],                    g: "NY", title: "New Year's Revolution"},
+  {id: "valentine", day: "Valentine's Day",    on: () => [2, 14],                   g: "♥",  title: "St. Valentine's Day Massacre"},
+  {id: "stpat",     day: "St. Patrick's Day",  on: () => [3, 17],                   g: "☘",  title: "Irish Whip"},
+  {id: "july4",     day: "the Fourth of July", on: () => [7, 4],                    g: "★",  title: "The Great American Bash"},
+  {id: "halloween", day: "Halloween",          on: () => [10, 31],                  g: "☾",  title: "Halloween Havoc"},
+  {id: "thanks",    day: "Thanksgiving",       on: y => [11, nthDay(y, 11, 4, 4)],  g: "T",  title: "Gobbledy Gooker"},
+  {id: "xmas",      day: "Christmas Day",      on: () => [12, 25],                  g: "❄",  title: "Santa with Muscles"},
+];
+const holidayToday = (d = new Date()) => HOLIDAYS.find(h => { const [m, dd] = h.on(d.getFullYear()); return m === d.getMonth() + 1 && dd === d.getDate(); });
+
+/* ---- Color schemes. "by": "" = always open (Base), "win:<game>" = that game's first achievement (its first win),
+   "day:<holiday>" = solving a puzzle on that holiday, anything else = the Easter egg that unlocks it.
+   The scheme is the :root[data-egg="<id>"] theme in hoss.css; Base has no theme. */
+const SKINS = [
+  {id: "",            name: "Base",           by: "",         note: "Each game in its own color, the home page in purple.", sw: ["#BDC1C6", "#2F353C", "#5B18EA"]},
+  {id: "titlerun",    name: "Title Run",      by: "win:tr",   note: "Title Run gold on every page.",      lock: "Win your first Title Run.",     sw: ["#BDC1C6", "#2F353C", "#F1C232"]},
+  {id: "roydle",      name: "Roydle Rumble",  by: "win:rr",   note: "Roydle red on every page.",          lock: "Win your first Roydle Rumble.", sw: ["#BDC1C6", "#2F353C", "#E8372D"]},
+  {id: "blindbooker", name: "Blind Booker",   by: "win:bb",   note: "Blind Booker blue on every page.",   lock: "Book your first full card.",    sw: ["#BDC1C6", "#2F353C", "#0086D4"]},
+  {id: "createahoss", name: "Create-A-Hoss",  by: "win:cah",  note: "Create-A-Hoss purple on every page.", lock: "Finish your first Hoss.",      sw: ["#BDC1C6", "#2F353C", "#9B30D0"]},
+  {id: "unmasked",    name: "Unmasked",       by: "win:um",   note: "Unmasked green on every page.",      lock: "Win your first Unmasked.",      sw: ["#BDC1C6", "#2F353C", "#16C40A"]},
+  {id: "taz",      name: "Taz",                by: "taz",      note: "Orange and black.",                        sw: ["#F07A1A", "#0B0B0B", "#FF9B4A"]},
+  {id: "deadlock", name: "Deadlock",           by: "deadlock", note: "Orange, black and white. No stretching.",  sw: ["#F26A1B", "#0B0B0B", "#FFFFFF"]},
+  {id: "nacho",    name: "Nacho Libre",        by: "nacho",    note: "Blue and red.",                            sw: ["#5B8DEF", "#C8102E", "#FFFFFF"]},
+  {id: "dx",       name: "DX",                 by: "dx",       note: "Black and green. Suck it.",                sw: ["#0B0B0B", "#39FF14", "#FFFFFF"]},
+  {id: "nwo",      name: "nWo",                by: "nwo",      note: "Black and white. 4 Life.",                 sw: ["#0B0B0B", "#FFFFFF", "#8A8A8A"]},
+  {id: "nation",   name: "Nation of Domination", by: "nation", note: "Pan-African: black, with red, green and gold.", sw: ["#0B0B0B", "#D7262E", "#1FA34A"]},
+  {id: "hart",     name: "Hart Foundation",    by: "hart",     note: "Black and pink.",                          sw: ["#0B0B0B", "#FF3D9A", "#FFFFFF"]},
+  {id: "nexus",    name: "Nexus",              by: "nexus",    note: "Black and yellow.",                        sw: ["#0B0B0B", "#FFD000", "#FFFFFF"]},
+  {id: "spirit",   name: "Spirit Squad",       by: "spirit",   note: "Green and white. Rah rah.",                sw: ["#14A84B", "#FFFFFF", "#0B5E2C"]},
+  {id: "angle",    name: "Kurt Angle",         by: "angle",    note: "Red, white and blue.",                     sw: ["#F3F5FA", "#0B1F4D", "#C8102E"]},
+  {id: "newday",   name: "The New Day",        by: "newday",   note: "Blue, pink and white.",                    sw: ["#8EC8F2", "#E8418B", "#FFFFFF"]},
+  {id: "dibiase",  name: "Million Dollar Man", by: "dibiase",  note: "Green and gold.",                          sw: ["#CFE3C4", "#14432A", "#D4AF37"]},
+  {id: "lod",      name: "Road Warriors",      by: "lod",      note: "Black and red.",                           sw: ["#141414", "#000000", "#E31B23"]},
+  // Holidays, in calendar order
+  {id: "newyear",   name: "New Year's",        by: "day:newyear",   note: "Midnight blue and gold.",          sw: ["#0B0B14", "#F2D16B", "#C0C0C8"]},
+  {id: "valentine", name: "Valentine's Day",   by: "day:valentine", note: "Pink, red and white.",             sw: ["#FFD6E0", "#C9184A", "#FFFFFF"]},
+  {id: "stpat",     name: "St. Patrick's Day", by: "day:stpat",     note: "Green, white and gold.",           sw: ["#CDEBD3", "#0B6E3D", "#D4AF37"]},
+  {id: "july4",     name: "Fourth of July",    by: "day:july4",     note: "Red, white and blue, after dark.", sw: ["#0A1633", "#B22234", "#FFFFFF"]},
+  {id: "halloween", name: "Halloween",         by: "day:halloween", note: "Pumpkin orange and purple.",       sw: ["#1A1024", "#FF7518", "#7B3FBF"]},
+  {id: "thanks",    name: "Thanksgiving",      by: "day:thanks",    note: "Harvest orange and brown.",        sw: ["#E8C9A0", "#5A2E0E", "#C8641C"]},
+  {id: "xmas",      name: "Christmas",         by: "day:xmas",      note: "Red, green and snow.",             sw: ["#E9F3EC", "#B3121F", "#1E7A3C"]},
+];
+
+const ACH_KEY = g => g + "-ach", EGG_KEY = "tr-eggs", SKIN_KEY = "hoh-skin", DAY_KEY = "hoh-days";
+const achFound = g => store.get(ACH_KEY(g)) || {};
+const eggsFound = () => store.get(EGG_KEY) || {};
+const daysFound = () => store.get(DAY_KEY) || {};
+const won = g => !!achFound(g)[GAME[g].ach[0].id];                                       // a game's first achievement is its first win
+const skinOpen = s => !s.by ? true : s.by.startsWith("win:") ? won(s.by.slice(4)) : s.by.startsWith("day:") ? !!daysFound()[s.by.slice(4)] : !!eggsFound()[s.by];
+const holidaySkin = s => s.by.startsWith("day:");
+
+/* ---- Look: the saved color scheme, unless an Egg Card's theme is showing */
+let skin = "", temp = "";
+function savedSkin(){
+  let s = store.get(SKIN_KEY);
+  if(s === null){ s = store.get("tr-skin") || ""; store.set(SKIN_KEY, s); }          // Title Run used to keep its own
+  const k = SKINS.find(x => x.id === s);
+  return k && k.id && skinOpen(k) ? k.id : "";
+}
+function look(t){                         // color changes fade in CSS (hoss.css @property block), so this just sets the attribute
+  if(t !== undefined) temp = t || "";
+  const v = temp || skin, r = document.documentElement;
+  if(v) r.dataset.egg = v; else delete r.dataset.egg;
+}
+function setSkin(id){
+  const s = SKINS.find(x => x.id === id); if(!s || !skinOpen(s)) return;
+  skin = id; store.set(SKIN_KEY, id); temp = ""; look();
+  document.dispatchEvent(new CustomEvent("hoss:skin", {detail: id}));                  // games drop any Egg Card that was up
+  render();
+}
+
+/* ---- Toasts (they queue; tapping one opens the sheet) */
+let toastEl = null, toastTimer = 0, toastQ = [], toastBusy = false, toastView = "ach";
+function toast(kicker, title, line, view){ toastQ.push({kicker, title, line, view}); if(!toastBusy) nextToast(); }
+function nextToast(){
+  if(!toastEl){
+    toastEl = document.createElement("div"); toastEl.className = "hs-toast"; toastEl.setAttribute("role", "status");
+    document.documentElement.appendChild(toastEl);                                       // outside <body>: page effects can't move it
+    toastEl.addEventListener("click", () => { clearTimeout(toastTimer); toastQ = []; toastBusy = false; toastEl.classList.remove("show"); open(toastView); });
+  }
+  const t = toastQ.shift();
+  if(!t){ toastBusy = false; toastEl.classList.remove("show"); return; }
+  toastBusy = true; toastView = t.view || "ach";
+  toastEl.innerHTML = `<span>${esc(t.kicker)}</span><b>${esc(t.title)}</b><small>${esc(t.line)}</small>`;
+  toastEl.classList.remove("show"); void toastEl.offsetWidth; toastEl.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(nextToast, 4500);
+}
+
+function earn(g, id){
+  const game = GAME[g]; if(!game) return;
+  if(id === game.ach[0].id) holiday();                    // every game calls its first achievement on every solve
+  const f = achFound(g); if(f[id]) return;
+  const a = game.ach.find(x => x.id === id); if(!a) return;
+  const opens = id === game.ach[0].id && SKINS.some(s => s.by === "win:" + g);           // first win: that game's color scheme opens
+  f[id] = Date.now(); store.set(ACH_KEY(g), f);
+  const n = game.ach.filter(x => f[x.id]).length;
+  toast("Achievement unlocked", a.title, opens ? `${game.name} color scheme unlocked. Tap to see it.` : `${n} of ${game.ach.length} ${game.name} achievements. Tap to see them.`, opens ? "unlocks" : "ach");
+  render();
+}
+function holiday(){
+  const h = holidayToday(); if(!h) return;
+  const f = daysFound(); if(f[h.id]) return;
+  f[h.id] = Date.now(); store.set(DAY_KEY, f);
+  const s = SKINS.find(x => x.by === "day:" + h.id);
+  toast("Holiday award", h.title, `${s ? s.name : h.day} color scheme unlocked. Tap to see it.`, "unlocks");
+  render();
+}
+function foundEgg(id){
+  const f = eggsFound(); if(!id || f[id]) return;
+  const a = EGGS.find(x => x.id === id); if(!a) return;
+  f[id] = Date.now(); store.set(EGG_KEY, f);
+  const n = EGGS.filter(x => f[x.id]).length, opens = SKINS.some(s => s.by === id);
+  toast("Easter egg found", a.title, opens ? "New color scheme unlocked. Tap to see it." : `${n} of ${EGGS.length} found. Tap to see the rest.`, opens ? "unlocks" : "eggs");
+  render();
+}
+
+/* ---- Stats (read straight from each game's save) */
+const dayNo = launch => { if(!launch) return 0; const d = new Date(), [y, m, dd] = launch.split("-").map(Number);
+  return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(y, m - 1, dd)) / 864e5) + 1; };
+const liveStreak = (st, n) => st.lastWin >= n - 1 && st.lastWin <= n + 1 ? st.streak : 0;   // a marker past tomorrow = pre-launch numbering
+function modeRows(prefix, modes, launch){
+  const n = dayNo(launch);
+  return `<table class="hs-tbl"><thead><tr><th></th><th>Played</th><th>Win %</th><th>Streak</th><th>Best</th></tr></thead><tbody>`
+    + modes.map(([k, label]) => { const st = Object.assign({played: 0, wins: 0, streak: 0, best: 0, lastWin: 0}, store.get(`${prefix}-stats-${k}`) || {});
+        return `<tr><th>${esc(label)}</th><td>${st.played}</td><td>${st.played ? Math.round(st.wins / st.played * 100) : 0}</td><td>${liveStreak(st, n)}</td><td>${st.best}</td></tr>`; }).join("")
+    + `</tbody></table>`;
+}
+const BB_STARS = [5, 4, 3, 2, 1];                          // card ratings by whole stars (3 = ★★★ to ★★★¾)
+function bbStats(){
+  const st = Object.assign({played: 0, cards: 0, streak: 0, best: 0, lastDone: 0, topStars: 0, stars: {}}, store.get("bb-stats") || {});
+  const n = dayNo(CFG.launch.bb), streak = st.lastDone >= n - 1 && st.lastDone <= n + 1 ? st.streak : 0, max = Math.max(1, ...BB_STARS.map(k => st.stars[k] || 0));
+  return `<div class="hs-nums"><div><b>${st.topStars ? st.topStars.toFixed(2) : "-"}</b><span>Best rating</span></div><div><b>${st.played}</b><span>Daily cards</span></div>`
+    + `<div><b>${streak}</b><span>Streak</span></div><div><b>${st.best}</b><span>Best streak</span></div></div>`
+    + `<ol class="hs-dist" aria-label="Card ratings">` + BB_STARS.map(k => { const v = st.stars[k] || 0;
+        return `<li><span>${k}★</span><span class="bar" style="width:${Math.max(9, v / max * 100)}%">${v}</span></li>`; }).join("") + `</ol>`
+    + `<p class="hs-fine">${st.cards} card${st.cards === 1 ? "" : "s"} booked in all, free play included. Best rating and the chart count every finished card.</p>`;
+}
+const CAH_BANDS = [[99, "99"], [90, "90+"], [80, "80+"], [76, "76+"], [70, "70+"], [0, "Under 70"]];
+function cahStats(){
+  const st = Object.assign({played: 0, hosses: 0, streak: 0, best: 0, lastDone: 0, top: 0, ovr: {}}, store.get("cah-stats") || {});
+  const n = dayNo(CFG.launch.cah), streak = st.lastDone >= n - 1 && st.lastDone <= n + 1 ? st.streak : 0, bands = CAH_BANDS.map(() => 0);
+  Object.entries(st.ovr).forEach(([o, c]) => { bands[CAH_BANDS.findIndex(([min]) => +o >= min)] += c; });
+  const max = Math.max(1, ...bands);
+  return `<div class="hs-nums"><div><b>${st.top || "-"}</b><span>Top OVR</span></div><div><b>${st.played}</b><span>Daily Hosses</span></div>`
+    + `<div><b>${streak}</b><span>Streak</span></div><div><b>${st.best}</b><span>Best streak</span></div></div>`
+    + `<ol class="hs-dist" aria-label="OVR">` + CAH_BANDS.map(([, label], i) =>
+        `<li><span>${label}</span><span class="bar" style="width:${Math.max(9, bands[i] / max * 100)}%">${bands[i]}</span></li>`).join("") + `</ol>`
+    + `<p class="hs-fine">${st.hosses} Hoss${st.hosses === 1 ? "" : "es"} built in all, free play included. Top OVR and the chart count every finished Hoss.</p>`;
+}
+// Unmasked (Dec 1): um-stats is {played, wins, streak, best, last, dist[5]}; last = the last daily day number played
+function umStats(){
+  const st = Object.assign({played: 0, wins: 0, streak: 0, best: 0, last: 0, dist: [0, 0, 0, 0, 0]}, store.get("um-stats") || {});
+  const n = dayNo(CFG.launch.um), streak = st.last >= n - 1 && st.last <= n + 1 ? st.streak : 0, max = Math.max(1, ...st.dist);
+  return `<div class="hs-nums"><div><b>${st.played}</b><span>Played</span></div><div><b>${st.played ? Math.round(st.wins / st.played * 100) : 0}</b><span>Win %</span></div>`
+    + `<div><b>${streak}</b><span>Streak</span></div><div><b>${st.best}</b><span>Best streak</span></div></div>`
+    + `<ol class="hs-dist" aria-label="Guesses">` + st.dist.map((v, i) =>
+        `<li><span>${i + 1}</span><span class="bar" style="width:${Math.max(9, v / max * 100)}%">${v}</span></li>`).join("") + `</ol>`;
+}
+// Section heading with the game's logo on a dark plate (logos live in the homepage repo: /logo-<game>.svg)
+const logoHead = (id, right) => `<h3 class="hs-lhead"><img class="hs-logo lg-${id}" src="${GAME[id].logo}" alt="${esc(GAME[id].name)}">`
+  + (right ? `<span>${right}</span>` : "") + `</h3>`;
+function statsHTML(only){
+  const parts = {
+    tr: () => logoHead("tr") + modeRows("tr", [["base", "Base"], ["mark", "Mark"], ["smart", "Smart Mark"], ["chaos", "Chaos"]], CFG.launch.tr),
+    rr: () => logoHead("rr") + modeRows("rr", [["m", "Men's"], ["w", "Women's"]], CFG.launch.rr),
+    bb: () => logoHead("bb") + bbStats(),
+    cah: () => logoHead("cah") + cahStats(),
+    um: () => logoHead("um") + umStats(),
+  };
+  const ids = only ? [only] : ["tr", "rr", "bb", "cah", "um"];
+  return ids.map(id => `<section class="hs-sec">${parts[id]()}</section>`).join("")
+    + `<p class="hs-fine">Daily games only, except where noted. Everything is saved in this browser, so a new device starts fresh.</p>`;
+}
+
+/* ---- Awards */
+const shortDate = ts => new Date(ts).toLocaleDateString("en-US", {month: "short", day: "numeric"});
+const card = (a, i, ts, egg) => `<li class="hs-ach ${ts ? "got" : "locked"}"><span class="no">No. ${pad(i + 1)}</span><i class="emb" aria-hidden="true">${ts ? (egg ? "!" : esc(a.g)) : "?"}</i>`
+  + `<b>${esc(a.title)}</b>${egg ? "" : `<span class="d">${esc(a.desc)}</span>`}<span class="st">${ts ? "Earned " + shortDate(ts) : egg ? setProgress(a) : "Locked"}</span></li>`;
+const setProgress = a => { if(!a.set) return "Not found yet";
+  let n = 0; try{ n = ((JSON.parse(localStorage.getItem("hoh-sets")) || {})[a.id] || []).length; }catch(e){}
+  return n ? `${n} of ${a.set} found` : "Not found yet"; };
+function achHTML(){
+  const order = CFG.game ? [GAME[CFG.game], ...GAMES.filter(g => g.id !== CFG.game)] : GAMES;
+  const f = daysFound(), n = HOLIDAYS.filter(h => f[h.id]).length;
+  return order.map(g => { const f = achFound(g.id), n = g.ach.filter(a => f[a.id]).length;
+    return `<section class="hs-sec">${logoHead(g.id, `${n} of ${g.ach.length}`)}<ul class="hs-roster">${g.ach.map((a, i) => card(a, i, f[a.id], false)).join("")}</ul></section>`; }).join("")
+    + `<section class="hs-sec"><h3 class="hs-dh"><span>Holidays</span><span>${n} of ${HOLIDAYS.length}</span></h3><ul class="hs-roster">`
+    + HOLIDAYS.map((h, i) => card({g: h.g, title: h.title, desc: `Solve any puzzle on ${h.day}.`}, i, f[h.id], false)).join("")
+    + `</ul><p class="hs-fine">Win a Title Run, a Roydle Rumble or an Unmasked, book a full card or finish a Hoss on the day, daily or free play. Each one unlocks that holiday's color scheme for good.</p></section>`;
+}
+function eggsHTML(){
+  const f = eggsFound(), n = EGGS.filter(a => f[a.id]).length;
+  return `<section class="hs-sec"><h3>${n} of ${EGGS.length} found</h3><ul class="hs-roster">${EGGS.map((a, i) => card(a, i, f[a.id], true)).join("")}</ul>`
+    + `<p class="hs-fine">Hidden all over the games. Each title is your only hint.</p></section>`;
+}
+function unlocksHTML(){
+  const egg = s => s.by && !s.by.startsWith("win:") && !holidaySkin(s), hidden = SKINS.some(s => egg(s) && !skinOpen(s));
+  const tile = s => { const openNow = skinOpen(s), on = skin === s.id;
+    return `<li class="hs-skin${on ? " on" : ""}${openNow || on ? "" : " locked"}"><span class="sw" aria-hidden="true">${s.sw.map(c => `<i style="background:${c}"></i>`).join("")}</span>`
+      + `<b>${esc(s.name)}</b><span class="d">${openNow || on ? esc(s.note) : esc(s.lock || (holidaySkin(s) ? `Solve any puzzle on ${HOLIDAYS.find(h => "day:" + h.id === s.by).day}.` : ""))}</span>`
+      + `<button type="button" class="hs-btn" data-skin="${esc(s.id)}"${openNow && !on ? "" : " disabled"}>${on ? "In use" : openNow ? "Use" : "Locked"}</button></li>`; };
+  const mystery = hidden ? `<li class="hs-skin locked"><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span><b>???</b><span class="d">More color schemes are out there.</span></li>` : "";
+  return `<section class="hs-sec"><h3>Color schemes</h3><ul class="hs-roster">${SKINS.filter(s => !egg(s) || skinOpen(s)).map(tile).join("")}${mystery}</ul>`
+    + `<p class="hs-fine">Your pick follows you to every game on the site, on this device. A first win in each game unlocks its colors. Holiday colors unlock when you solve any puzzle on the day.</p></section>`;
+}
+
+/* ---- The sheet: a full-screen page over the site. X, Esc or the back button closes it. */
+const STATS_HERE = !CFG.game || CFG.game === "bb" || CFG.game === "cah" || CFG.game === "um";        // homepage: every game's stats. Blind Booker: its own. The others have their own Stats pages.
+let sheet = null, view = "ach";
+function tabs(){ return [...(STATS_HERE ? [["stats", "Stats"]] : []), ["ach", "Achievements"], ["eggs", "Easter Eggs"], ["unlocks", "Unlocks"]]; }
+function render(){
+  if(!sheet) return;
+  if(!tabs().some(([v]) => v === view)) view = "ach";
+  const title = view === "stats" ? "Stats" : "Awards";
+  sheet.querySelector("h2").textContent = title;
+  sheet.setAttribute("aria-label", title);
+  sheet.querySelector(".hs-seg").innerHTML = tabs().map(([v, l]) => `<button type="button" data-view="${v}" aria-pressed="${view === v}">${l}</button>`).join("");
+  sheet.querySelector(".hs-body").innerHTML = view === "stats" ? statsHTML(CFG.game || "") : view === "eggs" ? eggsHTML() : view === "unlocks" ? unlocksHTML() : achHTML();
+}
+function open(v){
+  view = v || "ach";
+  if(!sheet){
+    sheet = document.createElement("div"); sheet.className = "hs-sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
+    sheet.innerHTML = `<div class="hs-in"><div class="hs-h"><h2></h2><button type="button" class="hs-x" aria-label="Close">&times;</button></div>`
+      + `<div class="hs-seg" role="group" aria-label="View"></div><div class="hs-body"></div></div>`;
+    sheet.addEventListener("click", e => {
+      const v2 = e.target.closest("button[data-view]"), k = e.target.closest("button[data-skin]");
+      if(e.target.closest(".hs-x")) close();
+      else if(v2){ view = v2.dataset.view; render(); sheet.scrollTop = 0; }
+      else if(k && !k.disabled) setSkin(k.dataset.skin);
+    });
+    document.documentElement.appendChild(sheet);
+    try{ history.pushState({hoss: 1}, ""); }catch(e){}
+  }
+  document.documentElement.classList.add("hs-open");
+  render(); sheet.scrollTop = 0;
+  const x = sheet.querySelector(".hs-x"); if(x) x.focus({preventScroll: true});
+}
+function close(fromHistory){
+  if(!sheet) return;
+  sheet.remove(); sheet = null; document.documentElement.classList.remove("hs-open");
+  if(!fromHistory){ try{ if(history.state && history.state.hoss) history.back(); }catch(e){} }
+}
+addEventListener("popstate", () => { if(sheet) close(true); });
+addEventListener("keydown", e => { if(e.key === "Escape" && sheet) close(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-hoss]"); if(b){ e.preventDefault(); open(b.dataset.hoss); } });
+
+/* ---- After a game (Nov 19, Pete): "Rate <game>" stars that post to Pete's Google Form, plus "Buy me an ice cold milk".
+   Every game's result card has an empty <div data-hoss-after>; it's filled here at load and shows when the card does.
+   One rating per game per day per browser (hoh-rated). The post is no-cors, so the page can't read Google's reply: a network
+   error shows "try again", anything else counts as sent. Settings (form + field IDs, tip link) live in site/hoss.py. */
+const RATED = "hoh-rated";
+const localDay = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const starRow = n => "★".repeat(n) + "☆".repeat(5 - n);
+function afterHTML(){
+  const g = GAME[CFG.game]; if(!g) return "";
+  const r = (store.get(RATED) || {})[CFG.game], done = r && r.day === localDay();
+  const rate = !CFG.fb ? "" : done
+    ? `<p class="hs-rate-done">You gave ${esc(g.name)} <span aria-label="${r.stars} out of 5 stars">${starRow(r.stars)}</span> today. Thanks!</p>`
+    : `<div class="hs-rate"><p class="hs-rate-q">Rate ${esc(g.name)}</p>
+      <div class="hs-stars">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-star="${v}" aria-pressed="false" aria-label="${v} out of 5 stars">★</button>`).join("")}</div>
+      <div class="hs-rate-more" hidden>
+        <textarea class="hs-rate-c" maxlength="500" rows="2" placeholder="Anything else? (optional)" aria-label="Comment (optional)"></textarea>
+        <button type="button" class="hs-rate-send">Send rating</button>
+      </div>
+      <p class="hs-rate-msg" aria-live="polite"></p></div>`;
+  const tip = CFG.tip ? `<a class="hs-milk" href="${esc(CFG.tip)}" target="_blank" rel="noopener"><img src="/milk.png" alt="" width="116" height="108">`
+    + `<span><b>Buy me an ice cold milk</b><small>House of Hoss is free. Tips go through Buy Me a Coffee.</small></span></a>` : "";
+  return rate + tip;
+}
+function fillAfter(){ document.querySelectorAll("[data-hoss-after]").forEach(el => { el.classList.add("hs-after"); el.innerHTML = afterHTML(); }); }
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", fillAfter); else fillAfter();
+document.addEventListener("click", e => {
+  const s = e.target.closest(".hs-stars [data-star]");
+  if(s){
+    const box = s.closest(".hs-rate"), v = +s.dataset.star; box.dataset.v = v;
+    box.querySelectorAll("[data-star]").forEach(b => { b.classList.toggle("on", +b.dataset.star <= v); b.setAttribute("aria-pressed", +b.dataset.star === v ? "true" : "false"); });
+    box.querySelector(".hs-rate-more").hidden = false;
+    return;
+  }
+  const send = e.target.closest(".hs-rate-send");
+  if(!send) return;
+  const box = send.closest(".hs-rate"), v = +box.dataset.v, g = GAME[CFG.game], msg = box.querySelector(".hs-rate-msg");
+  if(!v || !g || !CFG.fb) return;
+  send.disabled = true; msg.textContent = "Sending...";
+  const body = new URLSearchParams({[CFG.fb.game]: g.name, [CFG.fb.stars]: String(v), [CFG.fb.comment]: box.querySelector(".hs-rate-c").value.trim()});
+  fetch(CFG.fb.post, {method: "POST", mode: "no-cors", body}).then(() => {
+    const all = store.get(RATED) || {}; all[CFG.game] = {day: localDay(), stars: v}; store.set(RATED, all);
+    box.outerHTML = `<p class="hs-rate-done">Thanks! Your <span aria-label="${v} out of 5 stars">${starRow(v)}</span> for ${esc(g.name)} is in.</p>`;
+  }).catch(() => { send.disabled = false; msg.textContent = "Couldn't send that. Check your connection and try again."; });
+});
+
+skin = savedSkin(); look();
+window.HOSS = {earn, foundEgg, look, open, close, achFound, eggsFound, daysFound, setSkin, GAMES, EGGS, SKINS, HOLIDAYS, store,
+  get skin(){ return skin; }};
+})();
+</script>
+</head>
+<body class="">
+<header class="bar">
+  <div class="wrap"><p class="mark"><a href="/">House of Hoss</a></p><span class="crumb"><a href="/unmasked/">Unmasked</a> · How to play</span></div>
+  <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+<main class="wrap">
+
+<section style="display:grid;gap:12px">
+  <div class="eyebrow">How to play</div>
+  <h1>Unmasked</h1>
+  <p class="lede">A wrestler's career comes out one clue at a time, oldest first. Name them before the ref counts five.</p>
+</section>
+<section style="display:grid;gap:10px">
+  <h2>The clues</h2>
+  <p>Click the nameplate for your first clue. It's free. Every clue after that comes from a miss: guess wrong (or skip) and the next part of the career shows up.</p>
+  <p>The clues go in career order: debuts, signings, titles, tag partners, managers, big moments. The early ones could be a lot of people. The last one all but names them.</p>
+</section>
+<section style="display:grid;gap:10px">
+  <h2>Guessing</h2>
+  <p>You get five guesses. Start typing and pick a name from the list. Any wrestler in the House of Hoss database can be guessed, champion or not, and nicknames and old ring names find them too.</p>
+  <p>Skip uses up a guess but gets you the next clue without naming anyone.</p>
+  <ul class="chips" style="display:grid;gap:6px">
+    <li><span class="sq hit"></span>Green: got 'em</li>
+    <li><span class="sq miss"></span>Red: a miss</li>
+    <li><span class="sq" style="background:#0E0F12"></span>Black: a skip</li>
+  </ul>
+  <p>Miss all five and that's a disqualification. Either way the answer shows, with a link to their Wikipedia page.</p>
+</section>
+<section style="display:grid;gap:10px">
+  <h2>One a day</h2>
+  <p>Everyone gets the same wrestler each day, and the puzzle changes at midnight your time. There's no free play: every puzzle is a future daily, so playing ahead would spoil them. No wrestler comes back until every one of them has had a turn.</p>
+  <p>Copy result shares your squares and score, never the answer.</p>
+</section>
+<section style="display:grid;gap:10px">
+  <h2>Where the clues come from</h2>
+  <p>Every clue is checked against the wrestler's Wikipedia page.</p>
+</section>
+
+<footer>
+  <nav aria-label="Site"><a href="/">Home</a><a href="/titlerun/">Title Run</a><a href="/roydle/">Roydle Rumble</a><a href="/blindbooker/">Blind Booker</a><a href="/createahoss/">Create-A-Hoss</a><a href="/unmasked/">Unmasked</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="mailto:contact@houseofhoss.com">Contact</a><a href="https://buymeacoffee.com/houseofhoss" target="_blank" rel="noopener">🥛 Buy me an ice cold milk</a></nav>
+  <p>House of Hoss games are fan-made and not affiliated with or endorsed by WWE, AEW, TNA, NWA or any other promotion.</p>
+  <p>Contact: contact@houseofhoss.com</p>
+</footer>
+</main>
+</body>
+</html>
