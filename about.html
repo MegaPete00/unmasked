@@ -417,7 +417,7 @@ html.hs-open{overflow:hidden}
      HOSS.open(view)        open the sheet: "stats", "ach", "eggs" or "unlocks"
    Any element with data-hoss="stats|ach|eggs|unlocks" opens the sheet on that view. */
 (function(){
-const CFG = {"game": "", "launch": {"tr": "2026-11-19", "rr": "2026-11-19", "bb": "2026-11-19", "cah": "2026-11-19", "um": "2026-12-02"}, "tip": "https://buymeacoffee.com/houseofhoss", "fb": {"post": "https://docs.google.com/forms/d/e/1FAIpQLScxIRY-z0ewbWReV9wCH5vi8oXLf5incJ8YezwCiZaaAxRa0g/formResponse", "game": "entry.198049826", "stars": "entry.1176867423", "comment": "entry.1963543314"}};
+const CFG = {"game": "", "launch": {"tr": "2026-11-19", "rr": "2026-11-19", "bb": "2026-11-19", "cah": "2026-11-19", "um": "2026-12-01"}, "tip": "https://buymeacoffee.com/houseofhoss", "fb": {"post": "https://docs.google.com/forms/d/e/1FAIpQLScxIRY-z0ewbWReV9wCH5vi8oXLf5incJ8YezwCiZaaAxRa0g/formResponse", "game": "entry.198049826", "stars": "entry.1176867423", "comment": "entry.1963543314"}};
 const store = {
   get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
